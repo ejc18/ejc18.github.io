@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erin Cooper | Engineering &amp; Design</title>
+<meta name="claude:search" content="A personal engineering portfolio for a computer science and mechanical engineering student, styled like a midnight-navy mission control interface with blueprint grids, glass panels and cyan accents. It walks through a lunar payload software internship, a Raspberry Pi voice assistant and its app, a pressure pad that switches lights without reaching the wall, a VEX practice robot and assistive research, with photos, app screens, short clips and clickable diagrams.">
+<meta name="description" content="A collection of my projects, research, ideas, and everything I'm building along the way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#eef3f9,#071426);--bg2:light-dark(#e2eaf4,#0b1d35);--panel:light-dark(rgba(255,255,255,.72),rgba(18,42,70,.55));--edge:light-dark(#c7d5e6,#1d3a5f);--ink:light-dark(#0b1d35,#f4f7fb);--mute:light-dark(#4a5d75,#8d9caf);--ice:light-dark(#2457d6,#b8d7ed);--cobalt:#2457d6;--blue:#398bff;--cyan:light-dark(#0b8fae,#55ddf5);--grid:light-dark(rgba(36,87,214,.07),rgba(85,221,245,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:600}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:21px;margin-bottom:10px}
+p{margin:0 0 1em}a{color:var(--cyan)}img,video{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font:500 12.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--ice)}
+.glass{background:var(--panel);border:1px solid var(--edge);border-radius:14px;backdrop-filter:blur(14px)}
+.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+.alt{background-color:var(--bg2)}
+.sec{padding:clamp(72px,9vw,120px) 0;position:relative}
+.ph{object-fit:cover;filter:saturate(.86) contrast(1.03);transition:transform .5s,filter .5s}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:8px 10px 8px 14px;transition:padding .3s,top .3s}
+.nav.sm{top:8px;padding-block:5px}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--cobalt);font:700 15px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;background:linear-gradient(135deg,rgba(36,87,214,.35),transparent);flex:none}
+.links{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.links a{position:relative;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 11px;white-space:nowrap;flex:none;transition:color .2s}
+.links a::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.on{color:var(--ink)}.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.avail{display:flex;align-items:center;gap:8px;font:500 12px "IBM Plex Mono",monospace;color:var(--ice);white-space:nowrap}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.tg{width:40px;height:40px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer;font-size:16px;flex:none}
+@media(max-width:980px){.avail span{display:none}}
+@media(max-width:640px){.nav{gap:6px}.links a{padding:9px 7px;font-size:14px}}
+</style>
+<nav class="nav glass" id="nav" aria-label="Main">
+<a class="logo" href="#top" aria-label="Erin Cooper, back to top">EC</a>
+<div class="links"><a href="#payload">Payload</a><a href="#jade">Jade</a><a href="#pad">Pressure pad</a><a href="#robot">Robot</a><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<div class="avail" title="Open to internships and research"><i></i><span>Open to internships &amp; research</span></div>
+<button class="tg" id="tg" aria-label="Switch light or dark theme">◐</button>
+</nav>
+
+<style>
+.hero{padding:clamp(130px,15vw,176px) 0 clamp(56px,7vw,88px);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(36,87,214,.35),rgba(85,221,245,.08) 40%,transparent 65%);pointer-events:none}
+.hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:end;position:relative}
+.hero h1{font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 span{display:block;color:var(--cyan);font-size:.5em;letter-spacing:-.02em;margin-top:10px}
+.hero p{font-size:clamp(18px,1.8vw,20px);color:var(--mute);max-width:32em;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;transition:box-shadow .25s,border-color .25s}
+.b1{background:var(--cobalt);color:#fff}.b1:hover{box-shadow:0 0 0 1px var(--blue),0 8px 30px rgba(57,139,255,.45)}
+.b2{border:1px solid var(--edge);color:var(--ink)}.b2:hover{border-color:var(--blue)}
+.b1 span,.b2 span{transition:transform .25s}.b1:hover span,.b2:hover span{transform:translateX(4px)}
+.stat{padding:18px 20px}
+.stat h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--cyan);margin-bottom:12px;display:flex;justify-content:space-between}
+.stat dl{margin:0}
+.stat div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--edge);font-size:14.5px}
+.stat dt{font:400 12px "IBM Plex Mono",monospace;color:var(--mute);padding-top:2px}
+.stat dd{margin:0;font-weight:500}
+.idx{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.idx a{display:block;padding:16px 16px 18px;text-decoration:none;color:var(--ink);transition:transform .3s,border-color .3s}
+.idx a:hover{transform:translateY(-4px);border-color:var(--cobalt)}
+.idx b{display:block;font:600 18px "Space Grotesk",sans-serif;margin:6px 0 4px}
+.idx span{font-size:13.5px;color:var(--mute);display:block;line-height:1.45}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.idx{grid-template-columns:1fr 1fr}}
+</style>
+<header class="hero grid-bg" id="top"><div class="w">
+<div class="hg">
+<div>
+<span class="mono">SPELMAN COLLEGE · CLASS OF 2027</span>
+<h1>Erin Cooper<span>Engineering &amp; Design</span></h1>
+<p>A collection of my projects, research, ideas, and everything I'm building along the way.</p>
+<div class="btns"><a class="b1" href="#payload">Explore my work <span>→</span></a><a class="b2" href="#contact">Get in touch <span>→</span></a></div>
+</div>
+<aside class="glass stat" aria-label="Status">
+<h3><span>SYSTEM STATUS</span><span>● LIVE</span></h3>
+<dl>
+<div><dt>STUDYING</dt><dd>Computer Science + Mechanical Engineering, math minor</dd></div>
+<div><dt>LAST MISSION</dt><dd>Payload software intern, NASA CLPS at Intuitive Machines</dd></div>
+<div><dt>BUILDING</dt><dd>Jade on a Raspberry Pi · SpelBots robot</dd></div>
+<div><dt>HEADED TO</dt><dd>An engineering institution to finish my second degree in Mechanical Engineering</dd></div>
+</dl>
+</aside>
+</div>
+<nav class="idx" aria-label="Projects">
+<a class="glass" href="#payload"><span class="mono">01</span><b>Lunar payload</b><span>CLPS internship</span></a>
+<a class="glass" href="#jade"><span class="mono">02</span><b>Jade</b><span>Raspberry Pi assistant</span></a>
+<a class="glass" href="#pad"><span class="mono">03</span><b>Pressure pad</b><span>Assistive light switch</span></a>
+<a class="glass" href="#robot"><span class="mono">04</span><b>Practice bot</b><span>SpelBots · VEX V5</span></a>
+<a class="glass" href="#research"><span class="mono">05</span><b>Research</b><span>Assistive robotics + biomechanics</span></a>
+</nav>
+</div></header>
+
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.hd .mono{display:block;margin-bottom:14px}
+.hd p{color:var(--mute);font-size:18px;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:clamp(28px,4vw,44px);align-items:start}
+.two p{color:var(--mute)}
+.flow{padding:20px}
+.flow .mono{display:block;margin-bottom:12px;color:var(--cyan)}
+.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nodes button{font:600 14.5px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.nodes button:hover,.nodes button[aria-pressed=true]{border-color:var(--blue);background:rgba(36,87,214,.18);box-shadow:0 0 18px rgba(57,139,255,.25)}
+.nodes i{width:16px;height:1.5px;background:var(--cyan);flex:none}
+.out{margin-top:14px;min-height:4.2em;font-size:15px;color:var(--mute);border-top:1px solid var(--edge);padding-top:12px}
+.out b{color:var(--ink);display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font:400 12.5px "IBM Plex Mono",monospace;border:1px solid var(--edge);border-radius:6px;padding:4px 9px;color:var(--ice)}
+.fig{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--edge);position:relative;cursor:zoom-in}
+.fig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fig:hover img{transform:scale(1.04)}
+.fig figcaption{position:absolute;left:8px;top:8px;font:500 11px "IBM Plex Mono",monospace;background:rgba(7,20,38,.8);color:#b8d7ed;padding:3px 7px;border-radius:5px}
+.cap{font:400 12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.hd,.two{grid-template-columns:1fr}}
+</style>
+
+<style>
+.mos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(70px,9vw,120px);gap:10px}
+</style>
+<section class="sec alt" id="payload"><div class="w">
+<div class="hd rv"><div><span class="mono">01 / PAYLOAD SOFTWARE · INTUITIVE MACHINES</span><h2>From the lab to the Moon.</h2></div>
+<p>As a Payload Software Intern at Intuitive Machines through NASA's Commercial Lunar Payload Services (CLPS) program, I worked on software and networking systems that support lunar payload operations.</p></div>
+<div class="mos rv">
+<figure class="fig" style="grid-column:1/4;grid-row:1/4"><img class="ph" src="media/payload-enclosure.jpg" alt="Open payload test enclosure with a circuit board and ribbon cables, wired to a network switch" data-c="The test enclosure at my desk, wired into a network switch."><figcaption>FIG. 1 · TEST ENCLOSURE</figcaption></figure>
+<figure class="fig" style="grid-column:4/6;grid-row:1/3"><img class="ph" src="media/db9-serial-breakout.jpg" alt="DB9 breakout board with jumper wires on TXD, RXD and GND" data-c="DB9 breakout for checking each serial line."><figcaption>FIG. 2 · DB9</figcaption></figure>
+<figure class="fig" style="grid-column:6/7;grid-row:1/3"><img class="ph" src="media/im-payload-case.jpg" alt="Intuitive Machines unit in a foam-lined case" data-c="The unit in its case."><figcaption>FIG. 3</figcaption></figure>
+<figure class="fig" style="grid-column:4/7;grid-row:3/4"><img class="ph" src="media/payload-terminal.jpg" alt="Terminal on the virtual payload adapter showing network interfaces" style="object-position:center 60%" data-c="Logged into the VPA, checking network interfaces."><figcaption>FIG. 4 · VPA LOGIN</figcaption></figure>
+</div>
+<div class="two">
+<div class="rv">
+<h3>What I did</h3>
+<p>My work focused on Virtual Payload Adapters, serial communications, and remote logging infrastructure. I developed tools to help test connections, troubleshoot hardware, and monitor payload activity remotely.</p>
+<h3 style="margin-top:22px">What I learned</h3>
+<p>One of my biggest learning experiences was working with UART and RS-422 communications. Troubleshooting these connections taught me the importance of understanding both the hardware and software behind a system.</p>
+<div class="chips"><span>Python</span><span>AsyncIO</span><span>Node.js</span><span>Docker</span><span>PyMongo</span><span>WebSockets</span><span>TCP/IP</span><span>UART</span><span>RS-422</span></div>
+</div>
+<div class="flow glass rv"><span class="mono">DATA PATH · CLICK A STAGE</span><div class="nodes" id="n1" data-set="payload"></div><div class="out" id="o1" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<style>
+.jg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.jg .fig img{object-position:top left}
+.jside{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jside .fig:first-child{grid-column:1/-1}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.feat div{padding:16px 18px}
+.feat b{display:block;font:600 26px "Space Grotesk",sans-serif;color:var(--cyan)}
+.feat span{font-size:14px;color:var(--mute);display:block;line-height:1.45}
+.jv{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(20px,4vw,48px);margin-top:clamp(28px,4vw,44px);align-items:start}
+.jv video{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:14px;border:1px solid var(--edge);background:#000}
+.jv p{color:var(--mute)}
+@media(max-width:900px){.jg{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.jv{grid-template-columns:1fr}.jv video{aspect-ratio:4/5;max-height:70vh}}
+</style>
+<section class="sec grid-bg" id="jade"><div class="w">
+<div class="hd rv"><div><span class="mono">02 / JADE · RASPBERRY PI ASSISTANT</span><h2>An assistant that checks in on family.</h2></div>
+<p>A voice assistant for an older relative at home, plus an app that keeps family in the loop.</p></div>
+<div class="jg rv">
+<figure class="fig"><img src="media/jade-home.jpg" alt="Jade app home screen with a glowing orb, greeting, time, Start Talking button and schedule cards" data-c="Home: the time, Start Talking, and today at a glance."><figcaption>APP · HOME</figcaption></figure>
+<div class="jside">
+<figure class="fig"><img src="media/jade-talk.jpg" alt="Jade chat adding milk and bread to the list and confirming a logged medicine" data-c="Talking to Jade."><figcaption>APP · TALK</figcaption></figure>
+<figure class="fig"><img src="media/jade-mobile.jpg" alt="Jade app on a phone" data-c="On a phone."><figcaption>APP · PHONE</figcaption></figure>
+<figure class="fig"><img src="media/jade-commands.jpg" alt="Searchable list of 507 commands Jade understands" data-c="507 commands, searchable."><figcaption>APP · COMMANDS</figcaption></figure>
+</div>
+</div>
+<p class="cap">Screens shown with demo data.</p>
+<div class="feat rv">
+<div class="glass"><b>507</b><span>everyday commands</span></div>
+<div class="glass"><b>Offline</b><span>speech-to-text on the Pi</span></div>
+<div class="glass"><b>Synced</b><span>app and Pi share one schedule</span></div>
+<div class="glass"><b>Camera</b><span>reads labels and letters</span></div>
+</div>
+<div class="jv">
+<figure style="margin:0" class="rv"><video src="media/bench.mp4" poster="media/bench.jpg" muted loop playsinline preload="metadata" aria-label="Erin debugging Jade at her laptop"></video><p class="cap">CLIP · DEBUGGING JADE</p></figure>
+<div class="rv">
+<h3>How it works</h3>
+<p>Jade runs on a Raspberry Pi, using voice recognition to understand requests and respond out loud. It can also use its camera to read labels and letters. I develop and update the system remotely from my laptop.</p>
+<p>I want Jade to feel natural, warm, and easy to talk to, making the experience just as important as the technology.</p>
+<div class="flow glass" style="margin-top:22px"><span class="mono">SIGNAL CHAIN · CLICK A STAGE</span><div class="nodes" id="n2" data-set="jade"></div><div class="out" id="o2" aria-live="polite"></div></div>
+<div class="chips"><span>Python</span><span>Raspberry Pi</span><span>Vosk</span><span>sounddevice</span><span>eSpeak</span><span>SSH</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.elev{margin:0;padding:clamp(12px,2vw,24px);overflow-x:auto}
+.elev svg{width:100%;min-width:640px;height:auto;display:block;color:var(--ink)}
+.elev text{fill:currentColor;font:500 15px Inter,sans-serif}
+.elev .m{font:500 13px "IBM Plex Mono",monospace;fill:var(--cyan)}
+.pgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pgal .fig{background:#fff}
+.pgal .fig img{aspect-ratio:4/3;object-fit:contain;background:#2b2b2b}
+.wide{margin-top:12px}.wide img{width:100%;height:auto;object-fit:contain}
+.wide figcaption{top:auto;bottom:8px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.specs div{padding:16px 18px}
+.specs b{display:block;font:600 clamp(22px,2.4vw,28px) "Space Grotesk",sans-serif}
+.specs span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.specs{grid-template-columns:1fr 1fr}.pgal{grid-template-columns:1fr 1fr}.pgal .fig:last-child{grid-column:1/-1}}
+</style>
+<section class="sec alt" id="pad"><div class="w">
+<div class="hd rv"><div><span class="mono">03 / SMART PRESSURE PAD · TEAM BUILD</span><h2>Light switches are 48 inches too high.</h2></div>
+<p>A floor pad you tap with a foot, hand or wheelchair wheel to turn on the lights. Built for people with ALS, limited mobility or limb differences.</p></div>
+<figure class="elev glass rv">
+<svg viewBox="0 0 900 330" role="img" aria-label="Side view: a wall switch 48 inches up the wall, out of reach, and a 12 by 12 by 1 inch pad on the floor that a wheelchair can roll onto">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="currentColor" stroke-opacity=".25"/></pattern></defs>
+<line x1="20" y1="290" x2="880" y2="290" stroke="currentColor" stroke-width="2"/>
+<rect x="800" y="20" width="18" height="270" fill="url(#hatch)" stroke="currentColor" stroke-opacity=".4"/>
+<rect x="782" y="88" width="16" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<line x1="758" y1="103" x2="758" y2="290" stroke="#55ddf5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M750 103h16M750 290h16" stroke="#55ddf5" stroke-width="1.5"/>
+<text class="m" x="690" y="252">48 IN</text>
+<text class="m" x="600" y="70">OUT OF REACH</text>
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="250" cy="232" r="54"/><circle cx="250" cy="232" r="5" fill="currentColor"/><circle cx="345" cy="272" r="16"/>
+<path d="M250 232 V160 H200 M250 186 H340 V250 M200 150 V200"/>
+</g>
+<path d="M392 290 L412 272 H520 L540 290 Z" fill="#2457d6" stroke="#398bff"/>
+<text class="m" x="398" y="318">PAD · 12 × 12 × 1 IN</text>
+<path d="M300 205 q60 -10 100 50" fill="none" stroke="#55ddf5" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M548 268 q140 -30 228 -150" fill="none" stroke="#55ddf5" stroke-width="1.5"/>
+<text class="m" x="520" y="196">RELAY SWITCHES LIGHT</text>
+</svg>
+</figure>
+<div class="pgal rv">
+<figure class="fig"><img src="media/pad-breadboard.jpg" alt="Labeled breadboard with the FSR, resistor and relay" data-c="Breadboard layout: FSR, resistor and relay."><figcaption>BREADBOARD</figcaption></figure>
+<figure class="fig"><img src="media/pad-fsr-reading.jpg" alt="Pressing the FSR sends a number from 0 to 1023 to the Arduino" data-c="The Arduino turns a press into a number from 0 to 1023."><figcaption>FSR → ARDUINO</figcaption></figure>
+<figure class="fig"><img src="media/pad-concept.jpg" alt="Concept render of the pad closed and open, showing the Arduino and wiring inside" data-c="Concept render: the pad closed and open."><figcaption>CONCEPT</figcaption></figure>
+</div>
+<figure class="fig wide rv"><img src="media/pad-wiring-steps.jpg" alt="Four-step wiring guide: connect the FSR, send the signal to the Arduino, connect the relay, how everything connects" data-c="Wiring, step by step."><figcaption>WIRING · 4 STEPS</figcaption></figure>
+<p class="cap">Illustrations from our project presentation.</p>
+<div class="specs rv">
+<div class="glass"><b>12 × 12 in</b><span>easy to hit</span></div>
+<div class="glass"><b>1 in</b><span>wheels roll right on</span></div>
+<div class="glass"><b>8 oz</b><span>moves room to room</span></div>
+<div class="glass"><b>Silicone</b><span>non-slip, easy to clean</span></div>
+</div>
+<div class="two">
+<div class="rv"><h3>How it works</h3>
+<p>Press the pad and a force sensitive resistor changes its reading. The Arduino turns that into a number from 0 to 1023, and past a threshold, a relay flips the light. The relay keeps wall voltage away from the Arduino.</p>
+<p>Built with Tatum François and Elise Rina.</p>
+<div class="chips"><span>Arduino</span><span>FSR</span><span>Voltage divider</span><span>Relay</span></div></div>
+<div class="flow glass rv"><span class="mono">SIGNAL CHAIN · CLICK A STAGE</span><div class="nodes" id="n3" data-set="pad"></div><div class="out" id="o3" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<style>
+.vg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.75fr) minmax(0,.75fr);gap:12px}
+.vg figure{margin:0;position:relative}
+.vg video{width:100%;object-fit:cover;border-radius:14px;border:1px solid var(--edge);background:#000;filter:saturate(.86)}
+.vg figure:first-child video{aspect-ratio:16/10}
+.vg .tall{position:absolute;inset:0;height:100%}
+.vg figcaption{position:absolute;left:10px;bottom:10px;font:500 11px "IBM Plex Mono",monospace;background:rgba(7,20,38,.8);color:#b8d7ed;padding:3px 7px;border-radius:5px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{flex:0 0 clamp(190px,22%,260px);margin:0;scroll-snap-align:start;cursor:zoom-in}
+.strip .fr{border-radius:12px;overflow:hidden;border:1px solid var(--edge)}
+.strip img{width:100%;aspect-ratio:3/4}
+.strip figure:hover img{transform:scale(1.04);filter:none}
+.strip figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+.strip figcaption b{font:500 11.5px "IBM Plex Mono",monospace;color:var(--cyan);display:block}
+.arrows{display:flex;gap:8px;justify-content:flex-end}
+.arrows button{width:44px;height:44px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,3vw,36px)}
+.lg div{padding:18px 20px}
+.lg .mono{display:block;margin-bottom:6px;color:var(--cyan)}
+.lg p{margin:0;color:var(--mute);font-size:15px}
+.gd{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:12px;padding:clamp(20px,3vw,28px);background:linear-gradient(120deg,rgba(36,87,214,.3),transparent 60%),var(--panel)}
+.gd h3{margin:0}.gd p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:900px){.vg{grid-template-columns:1fr 1fr}.vg figure:first-child{grid-column:1/-1}.vg figure:not(:first-child){aspect-ratio:4/5}.lg{grid-template-columns:1fr}}
+</style>
+<section class="sec grid-bg" id="robot"><div class="w">
+<div class="hd rv"><div><span class="mono">04 / SPELBOTS · SPELMAN ROBOTICS</span><h2>The practice bot.</h2></div>
+<p>I built a prototype practice bot while we finish designing our actual competition robot.</p></div>
+<div class="vg rv">
+<figure><video src="media/drive.mp4" poster="media/drive.jpg" muted loop playsinline preload="metadata" aria-label="Robot driving down a hallway toward the camera"></video><figcaption>CLIP · DRIVE TEST</figcaption></figure>
+<figure><video class="tall" src="media/chassis.mp4" poster="media/chassis.jpg" muted loop playsinline preload="metadata" aria-label="Erin building the drive base"></video><figcaption>CLIP · BASE</figcaption></figure>
+<figure><video class="tall" src="media/tower.mp4" poster="media/tower.jpg" muted loop playsinline preload="metadata" aria-label="Erin fitting sprockets on the lift tower"></video><figcaption>CLIP · LIFT</figcaption></figure>
+</div>
+<div class="strip rv" id="strip" tabindex="0" aria-label="Build photos">
+<figure><div class="fr"><img class="ph" src="media/vex-cad-protobot.jpg" alt="CAD model of the chassis and uprights"></div><figcaption><b>01</b>CAD in ProtoBot</figcaption></figure>
+<figure><div class="fr"><img class="ph" src="media/vex-drive-base.jpg" alt="Drive base with omni and traction wheels"></div><figcaption><b>02</b>Drive base</figcaption></figure>
+<figure><div class="fr"><img class="ph" src="media/vex-motors-underside.jpg" alt="Drive motors under the chassis"></div><figcaption><b>03</b>Motors</figcaption></figure>
+<figure><div class="fr"><img class="ph" src="media/vex-chassis-front.jpg" alt="Chassis with four uprights"></div><figcaption><b>04</b>Towers</figcaption></figure>
+<figure><div class="fr"><img class="ph" src="media/vex-chain-lift.jpg" alt="Sprockets and chain lift"></div><figcaption><b>05</b>Chain lift</figcaption></figure>
+<figure><div class="fr"><img class="ph" src="media/vex-sprocket-tower.jpg" alt="Small sprocket driving a large one"></div><figcaption><b>06</b>Gearing down</figcaption></figure>
+</div>
+<div class="arrows"><button id="sp" aria-label="Previous photos">←</button><button id="sn" aria-label="Next photos">→</button></div>
+<div class="lg rv">
+<div class="glass"><span class="mono">ISSUE</span><p>The first arm couldn't hold itself up.</p></div>
+<div class="glass"><span class="mono">CAUSE</span><p>Leverage, friction and weight on the end of the arm.</p></div>
+<div class="glass"><span class="mono">NEXT</span><p>More gear reduction and rubber-band assist.</p></div>
+</div>
+<div class="gd glass rv">
+<div><h3>3D build guide</h3><p>Step-by-step 3D manual so the whole team builds the same robot.</p></div>
+<a class="b1" href="https://claude.ai/artifact/L7YmihzDAmagrWznRmQubK" target="_blank" rel="noopener">Open the guide <span>→</span></a>
+</div>
+</div></section>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--cobalt)}
+.card .im{aspect-ratio:16/9;overflow:hidden;cursor:zoom-in}.card img{width:100%;height:100%}
+.card:hover img{transform:scale(1.04);filter:none}
+.card .in{padding:20px 22px 22px}
+.card .mono{display:block;margin-bottom:8px;color:var(--cyan)}
+.card h3{margin:0}.card p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
+.card .chips{margin-top:14px}
+@media(max-width:800px){.more{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="research"><div class="w">
+<div class="hd rv"><div><span class="mono">05 / RESEARCH</span><h2>Designing for real bodies.</h2></div><p>Two research projects about how people move, and how technology can help them move better and more safely.</p></div>
+<div class="more rv">
+<article class="card glass"><div class="im"><img class="ph" src="media/assistive-robot-lab.jpg" alt="Small yellow 3D-printed robot on a lab desk beside a laptop and depth camera" data-c="Assistive robotics setup."></div><div class="in"><span class="mono">ASSISTIVE ROBOTICS · SPELMAN COLLEGE</span><h3>Robots for kids with cerebral palsy</h3><p>Conducting assistive robotics research under President Dr. Ayanna Howard at Spelman College, exploring how robotic systems can help children with cerebral palsy improve mobility, movement and motor skills.</p><div class="chips"><span>Robotics</span><span>Accessibility</span><span>Human-centered design</span></div></div></article>
+<article class="card glass"><div class="im"><img class="ph" src="media/movement-analysis.jpg" alt="Dancers mid-movement with motion-tracking points and joint skeletons overlaid, beside signal and frequency charts" data-c="Movement data: tracked joints and the signals they produce."></div><div class="in"><span class="mono">DATA SCIENCE · CO-AUTHOR</span><h3>Biomechanical movement analysis</h3><p>Conducted and co-authored data science research on biomechanical movement patterns, using Python, R and C++ to measure things like range of motion and angular velocity. The goal: evaluate injury risk and understand how movement differs across cultures.</p><div class="chips"><span>Python</span><span>R</span><span>C++</span><span>Kinematics</span></div></div></article>
+</div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ab p{font-size:18px;color:var(--mute)}
+.tk{padding:22px}
+.tk h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--cyan);margin:16px 0 6px}
+.tk h3:first-child{margin-top:0}
+.tk p{margin:0;font-size:15.5px}
+@media(max-width:900px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="sec grid-bg" id="about"><div class="w ab">
+<div class="rv"><span class="mono" style="display:block;margin-bottom:14px">06 / ABOUT</span><h2 style="margin-bottom:24px">Why both majors.</h2>
+<p>I've always been curious about how things work and what we can create to make life better. That's what drew me to Computer Science and Mechanical Engineering. I love being able to bring ideas to life, whether through code, hardware, or a combination of both.</p>
+<p>I want to continue exploring embedded systems and autonomous vehicles, creating technology that makes the world safer, more reliable, and more accessible. I also want to help make sure the next generation of young women of color knows there is a place for them in engineering, too.</p></div>
+<div class="tk glass rv" aria-label="Toolkit">
+<h3>CODE</h3><p>Python · C++ · R · JavaScript / Node.js · Arduino</p>
+<h3>HARDWARE</h3><p>Raspberry Pi · VEX V5 · UART &amp; RS-422 · sensors &amp; relays</p>
+<h3>SYSTEMS</h3><p>Docker · Linux · SSH · MongoDB · WebSockets · TCP/IP</p>
+<h3>MAKING</h3><p>CAD (ProtoBot) · gears &amp; chain drives · prototyping · testing</p>
+</div>
+</div></section>
+
+<style>
+.ct{text-align:center;overflow:hidden}
+.ct::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(36,87,214,.3),transparent 60%);pointer-events:none}
+.ct h2{font-size:clamp(44px,8vw,96px);letter-spacing:-.04em;position:relative}
+.ct p{color:var(--mute);font-size:18px;max-width:32em;margin:20px auto 28px;position:relative}
+.mail{display:inline-flex;align-items:center;gap:12px;position:relative;flex-wrap:wrap;justify-content:center}
+.mail a.b1{font-size:17px}
+.copy{min-height:50px;padding:0 18px;border-radius:10px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--blue)}
+footer{border-top:1px solid var(--edge);padding:22px 0;color:var(--mute);font:400 12.5px "IBM Plex Mono",monospace}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:92vh}
+.lb::backdrop{background:rgba(4,12,24,.92);backdrop-filter:blur(4px)}
+.lb img{max-height:82vh;width:auto;margin:0 auto;border-radius:10px;border:1px solid #1d3a5f}
+.lb p{color:#b8d7ed;text-align:center;font:400 13.5px "IBM Plex Mono",monospace;margin:12px 0 0}
+.lb button{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:10px;border:1px solid #1d3a5f;background:#0b1d35;color:#fff;font-size:18px;cursor:pointer}
+</style>
+<section class="sec ct alt" id="contact"><div class="w rv">
+<span class="mono">07 / CONTACT</span>
+<h2 style="margin-top:16px">Get in touch.</h2>
+<p>Open to internships and research in embedded systems, robotics and aerospace.</p>
+<div class="mail"><a class="b1" href="mailto:erincooper@spelman.edu">erincooper@spelman.edu <span>→</span></a><button class="copy" id="cp" type="button">Copy email</button></div>
+</div></section>
+<footer><div class="w"><span>© 2026 ERIN COOPER</span><span>ERINCOOPER@SPELMAN.EDU</span></div></footer>
+
+<dialog class="lb" id="lb"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const D={
+payload:[['Payload','The instrument under test. It talks over UART or RS-422 through a DB9 connector.'],['VPA','Virtual Payload Adapter: a Linux box running Docker services that connects to the payload.'],['Network','TCP/IP and WebSockets carry data off the adapter.'],['Remote logs','Python and Node.js stream payload activity to the team, live.'],['MongoDB','Logs are stored with PyMongo so any test run can be searched later.']],
+jade:[['Mic','A mic on the Pi picks up your voice.'],['Vosk','Turns speech into text, offline, right on the Pi.'],['Python','Matches what you said to one of 507 commands.'],['eSpeak','Jade answers out loud.'],['App','Syncs with the Pi so family sees the same schedule.']],
+pad:[['Press','A foot, hand or wheel presses the pad.'],['FSR','Resistance drops the harder you press.'],['Divider','FSR plus a resistor turns pressure into a voltage.'],['Arduino','Reads it as 0 to 1023 and decides if it\'s a real press.'],['Relay','Flips the light, keeping wall voltage away from the Arduino.']]};
+[['n1','o1'],['n2','o2'],['n3','o3']].forEach(([n,o])=>{
+ const box=document.getElementById(n),out=document.getElementById(o),set=D[box.dataset.set];
+ box.innerHTML=set.map((s,i)=>(i?'<i></i>':'')+`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
+ const pick=i=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));out.innerHTML='';const b=document.createElement('b');b.textContent=set[i][0];out.append(b,document.createTextNode(set[i][1]))};
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});pick(0)});
+const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+document.addEventListener('click',e=>{const im=e.target.closest('img');if(!im||e.target.closest('dialog'))return;li.src=im.src;li.alt=im.alt;const f=im.closest('figure')?.querySelector('figcaption');lc.textContent=im.dataset.c||(f?f.textContent:im.alt);try{lb.showModal()}catch(err){}});
+document.getElementById('lbx').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+const st=document.getElementById('strip'),mv=d=>st.scrollBy({left:d*st.clientWidth*.8,behavior:'smooth'});
+document.getElementById('sp').onclick=()=>mv(-1);document.getElementById('sn').onclick=()=>mv(1);
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+const cp=document.getElementById('cp');
+cp.onclick=async()=>{try{await navigator.clipboard.writeText('erincooper@spelman.edu');cp.textContent='Copied'}catch(e){cp.textContent='erincooper@spelman.edu'}setTimeout(()=>cp.textContent='Copy email',2500)};
+const root=document.documentElement;
+try{const t=localStorage.getItem('ec-theme');if(t)root.dataset.theme=t}catch(e){}
+document.getElementById('tg').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('ec-theme',root.dataset.theme)}catch(e){}};
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>40),{passive:true});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('video')];
+if('IntersectionObserver' in window){
+ const rvo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvo.unobserve(x.target)}}),{threshold:.1});
+ document.querySelectorAll('.rv').forEach(el=>rvo.observe(el));
+ if(!still){const vo=new IntersectionObserver(es=>es.forEach(x=>{x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()}),{threshold:.25});vids.forEach(v=>vo.observe(v))}
+ const links=[...document.querySelectorAll('.links a')];
+ const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+if(still)vids.forEach(v=>v.controls=true);
+}
+</script>
+</body>
+</html>
